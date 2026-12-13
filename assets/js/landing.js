@@ -47,7 +47,6 @@
     document.querySelectorAll('[data-float]').forEach(function(shape,index){
       gsap.to(shape,{y:index%2?18:-20,rotation:index%2?8:-7,duration:3.2+index*.35,repeat:-1,yoyo:true,ease:'sine.inOut'});
     });
-    gsap.to('.about-word',{xPercent:-5,ease:'none',scrollTrigger:{trigger:'.about',start:'top bottom',end:'bottom top',scrub:.7}});
   }
 
   var avatar = document.querySelector('[data-avatar]');
