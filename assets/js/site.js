@@ -40,15 +40,39 @@
   function closeModal(){
     if(!modal || !modal.classList.contains('open')) return;
     modal.classList.remove('open');
+    modal.classList.remove('vertical');
     modal.setAttribute('aria-hidden','true');
     document.body.classList.remove('modal-open');
     if(modalFrame) modalFrame.innerHTML = '';
     if(returnFocus) returnFocus.focus();
   }
-  document.querySelectorAll('[data-video-src]').forEach(function(trigger){
+  document.querySelectorAll('[data-video-src],[data-video-file]').forEach(function(trigger){
     trigger.addEventListener('click', function(){
       if(!modal || !modalFrame) return;
       returnFocus = trigger;
+      modalFrame.innerHTML = '';
+      var file = trigger.getAttribute('data-video-file');
+      if(file){
+        var video = document.createElement('video');
+        video.src = file;
+        video.controls = true;
+        video.autoplay = true;
+        video.playsInline = true;
+        video.preload = 'auto';
+        if(trigger.getAttribute('data-video-poster')) video.poster = trigger.getAttribute('data-video-poster');
+        video.setAttribute('aria-label', trigger.getAttribute('data-video-title') || 'Portfolio video');
+        modalFrame.appendChild(video);
+        modal.classList.add('vertical');
+        if(modalTitle) modalTitle.textContent = trigger.getAttribute('data-video-code') + ' / ' + (trigger.getAttribute('data-video-title') || 'Portfolio video');
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden','false');
+        document.body.classList.add('modal-open');
+        if(modalClose) modalClose.focus();
+        var playPromise = video.play();
+        if(playPromise && playPromise.catch) playPromise.catch(function(){});
+        return;
+      }
+      modal.classList.remove('vertical');
       var iframe = document.createElement('iframe');
       iframe.src = trigger.getAttribute('data-video-src');
       iframe.title = trigger.getAttribute('data-video-title') || 'Portfolio video';

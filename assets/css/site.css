@@ -223,6 +223,9 @@ iframe{display:block}
 .modal-close svg{width:18px;height:18px}
 .modal-frame{aspect-ratio:16/9;background:#000}
 .modal-frame iframe{width:100%;height:100%;border:0}
+.modal-frame video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.modal.vertical .modal-dialog{width:min(520px,100%)}
+.modal.vertical .modal-frame{aspect-ratio:9/16;max-height:78svh;margin-inline:auto}
 
 @media (max-width:980px){
   .hero{min-height:auto}.hero-grid,.section-head,.intro-grid,.contact-grid,.category-hero-grid{grid-template-columns:1fr}
